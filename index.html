@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For you 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f0510 0%, #1a0a0e 30%, #2d1b2e 60%, #1a0a0e 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Background hearts */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hearts-bg .heart {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.12;
+      animation: floatUp 10s ease-in-out infinite;
+    }
+    .hearts-bg .heart:nth-child(1) { left: 5%; animation-delay: 0s; }
+    .hearts-bg .heart:nth-child(2) { left: 20%; animation-delay: 1.5s; }
+    .hearts-bg .heart:nth-child(3) { left: 35%; animation-delay: 3s; }
+    .hearts-bg .heart:nth-child(4) { left: 50%; animation-delay: 4.5s; }
+    .hearts-bg .heart:nth-child(5) { left: 65%; animation-delay: 6s; }
+    .hearts-bg .heart:nth-child(6) { left: 80%; animation-delay: 7.5s; }
+    .hearts-bg .heart:nth-child(7) { left: 95%; animation-delay: 2s; }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.12; }
+      92% { opacity: 0.12; }
+      100% { transform: translateY(-80px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Screens */
+    .screen {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .screen.hidden {
+      display: none !important;
+    }
+
+    /* Intro */
+    .intro {
+      cursor: pointer;
+      padding: 2rem;
+    }
+    .intro .tap-hint {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      margin-top: 1.5rem;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .intro h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 0 40px rgba(255, 105, 180, 0.25);
+    }
+    .intro .heart-icon {
+      font-size: 3rem;
+      margin: 1rem 0;
+      display: inline-block;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15%, 35% { transform: scale(1.15); }
+      25% { transform: scale(1.08); }
+    }
+
+    /* One image: Judy & Nick together */
+    .us-image-wrap {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .us-image-wrap .us-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 105, 180, 0.5);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+    .us-image-wrap .us-placeholder {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,182,193,0.3), rgba(255,105,180,0.25));
+      border: 3px solid rgba(255, 105, 180, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .question .screen { max-width: 440px; }
+
+    /* Question */
+    .question h1, .question-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      line-height: 1.35;
+      text-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+    }
+    .buttons {
+      position: relative;
+      min-height: 100px;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: absolute;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #e91e63, #ff6090);
+      color: white;
+      left: 50%;
+      transform: translateX(calc(-100% - 0.5rem));
+      box-shadow: 0 4px 24px rgba(233, 30, 99, 0.5);
+    }
+    .btn-yes:hover {
+      transform: translateX(calc(-100% - 0.5rem)) scale(1.1);
+      box-shadow: 0 8px 32px rgba(233, 30, 99, 0.6);
+    }
+    .btn-no {
+      background: linear-gradient(135deg, #3a3a3a, #555);
+      color: #eee;
+      left: 50%;
+      transform: translateX(0.5rem);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      transition: box-shadow 0.2s;
+    }
+    .btn-no:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+
+    /* Convince message (when she tries No) */
+    .convince {
+      min-height: 2.5rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      opacity: 0.9;
+      animation: convincePop 0.4s ease-out;
+    }
+    .convince.empty { min-height: 0; margin-top: 0; opacity: 0; }
+    @keyframes convincePop {
+      from { opacity: 0; transform: scale(0.9) translateY(-4px); }
+      to { opacity: 0.9; transform: scale(1) translateY(0); }
+    }
+
+    /* Celebration */
+    .celebration {
+      animation: fadeScale 0.7s ease-out;
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .celebration h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ff6090, #e91e63);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .celebration .message {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+    .celebration .hearts-row {
+      margin-top: 2rem;
+      font-size: 2rem;
+      letter-spacing: 0.4rem;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    /* Confetti container */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    #confetti .piece {
+      position: absolute;
+      font-size: 24px;
+      animation: burst 2.5s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg">
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💗</span>
+    <span class="heart">❤️</span>
+    <span class="heart">💕</span>
+    <span class="heart">💗</span>
+  </div>
+
+  <div id="confetti"></div>
+
+  <!-- Screen 1: Intro -->
+  <div class="screen intro" id="intro">
+    <h1>Something for you</h1>
+    <div class="us-image-wrap" style="margin: 1rem 0;">
+      <img src="images/judy-and-nick.png" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="us-placeholder" style="display:none;">🐰💕🦊</div>
+    </div>
+    <div class="heart-icon">💕</div>
+    <p class="tap-hint">tap anywhere to open</p>
+  </div>
+
+  <!-- Screen 2: Question -->
+  <div class="screen hidden" id="question">
+    <div class="us-image-wrap">
+      <img src="images/judy-and-nick.png" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="us-placeholder" style="display:none;">🐰💕🦊</div>
+    </div>
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button class="btn btn-yes" id="yesBtn">Yes!</button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+    <p class="convince empty" id="convince"></p>
+  </div>
+
+  <!-- Screen 3: Celebration -->
+  <div class="screen celebration hidden" id="celebration">
+    <div class="us-image-wrap">
+      <img src="images/judy-and-nick.png" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="us-placeholder" style="display:none;">🐰💕🦊</div>
+    </div>
+    <h2>You said yes! 🥹</h2>
+    <p class="message">You just made my day. I can’t wait to celebrate with you. Love you! 💖</p>
+    <div class="hearts-row">❤️ 💕 ❤️ 💗 ❤️ 💕</div>
+  </div>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const question = document.getElementById('question');
+    const celebration = document.getElementById('celebration');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const confettiEl = document.getElementById('confetti');
+
+    const hearts = ['❤️', '💕', '💗', '💖', '🌸'];
+
+    const convinceMessages = [
+      "Are you sure? 😊",
+      "please? 💕",
+      "Come on... say yes!",
+      "I made this whole thing for you!",
+      "cmon bebe",
+      "Pretty please? 💕",
+      "Think about it!",
+      "You're breaking my heart 😢",
+      "Yes is the right answer... just saying 👀",
+      "Pretty please with a cherry on top? 🍒",
+      "One more chance?",
+      "I'll keep asking...",
+      "Yes is right there 👉",
+      "Please please please?",
+      "Don't make me beg! (I'm begging)",
+      "You know you want to 😏",
+      "My heart is in your hands 💗",
+      "Just click Yes already!",
+      "I'm not giving up on you",
+      "Yes = best decision today",
+      "Come to the pink side 💖",
+      "Last chance... (jk I'll never stop)"
+    ];
+
+    const convinceEl = document.getElementById('convince');
+    let convinceIndex = 0;
+
+    function nextConvince() {
+      convinceEl.textContent = convinceMessages[convinceIndex % convinceMessages.length];
+      convinceEl.classList.remove('empty');
+      convinceIndex++;
+    }
+
+    // Intro → Question
+    intro.addEventListener('click', () => {
+      intro.classList.add('hidden');
+      question.classList.remove('hidden');
+    });
+
+    // No button runs away + show convincing message
+    function moveNo() {
+      nextConvince();
+      noBtn.style.position = 'fixed';
+      const pad = 24;
+      noBtn.style.left = pad + Math.random() * (window.innerWidth - noBtn.offsetWidth - pad * 2) + 'px';
+      noBtn.style.top = pad + Math.random() * (window.innerHeight - noBtn.offsetHeight - pad * 2) + 'px';
+      noBtn.style.transform = 'none';
+    }
+    noBtn.addEventListener('mouseenter', moveNo);
+    noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNo(); });
+
+    // Heart burst when Yes
+    function createBurst() {
+      const count = 35;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'piece';
+        piece.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 2;
+        const dist = 80 + Math.random() * 200;
+        const tx = Math.cos(angle) * dist + (Math.random() - 0.5) * 100;
+        const ty = Math.sin(angle) * dist + (Math.random() - 0.5) * 100;
+        piece.style.left = centerX + 'px';
+        piece.style.top = centerY + 'px';
+        piece.style.setProperty('--tx', tx + 'px');
+        piece.style.setProperty('--ty', ty + 'px');
+        piece.style.animationDelay = Math.random() * 0.2 + 's';
+        confettiEl.appendChild(piece);
+        setTimeout(() => piece.remove(), 2600);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      createBurst();
+      question.classList.add('hidden');
+      celebration.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
