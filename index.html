@@ -261,7 +261,7 @@
   <div class="screen intro" id="intro">
     <h1>Something for you</h1>
     <div class="us-image-wrap" style="margin: 1rem 0;">
-      <img src="images/judy-and-nick.png" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <img data-img="images/judy-and-nick.png" src="" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="us-placeholder" style="display:none;">🐰💕🦊</div>
     </div>
     <div class="heart-icon">💕</div>
@@ -271,7 +271,7 @@
   <!-- Screen 2: Question -->
   <div class="screen hidden" id="question">
     <div class="us-image-wrap">
-      <img src="images/judy-and-nick.png" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <img data-img="images/judy-and-nick.png" src="" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="us-placeholder" style="display:none;">🐰💕🦊</div>
     </div>
     <h1>Will you be my Valentine?</h1>
@@ -285,7 +285,7 @@
   <!-- Screen 3: Celebration -->
   <div class="screen celebration hidden" id="celebration">
     <div class="us-image-wrap">
-      <img src="images/judy-and-nick.png" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <img data-img="images/judy-and-nick.png" src="" alt="Us — Judy & Nick" class="us-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="us-placeholder" style="display:none;">🐰💕🦊</div>
     </div>
     <h2>You said yes! 🥹</h2>
@@ -294,6 +294,22 @@
   </div>
 
   <script>
+    // Fix image paths so the photo loads on GitHub Pages (and phones)
+    (function() {
+      var path = location.pathname;
+      var base;
+      if (path.endsWith('/')) {
+        base = path;
+      } else {
+        var last = path.split('/').pop() || '';
+        base = last.indexOf('.') !== -1 ? path.replace(/[^/]*$/, '') : path + '/';
+      }
+      var baseUrl = location.origin + base;
+      document.querySelectorAll('img[data-img]').forEach(function(img) {
+        img.src = baseUrl + img.getAttribute('data-img');
+      });
+    })();
+
     const intro = document.getElementById('intro');
     const question = document.getElementById('question');
     const celebration = document.getElementById('celebration');
